@@ -20,6 +20,10 @@ if (headWords.length !== 3) {
 if (!line.endsWith(")") || line.includes("\n")) {
   throw new Error("alert must be one line ending in the parenthetical reason");
 }
+const reason = line.slice(open + 1, -1).trim();
+if (reason.split(/\s+/).length < 2) {
+  throw new Error("the parenthetical reason must say more than one word");
+}
 if ([...line].length < 1 || [...line].length > 140) {
   throw new Error(`alert out of bounds: ${[...line].length} chars`);
 }
